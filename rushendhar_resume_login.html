@@ -1,0 +1,620 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<style>
+  @import url('https://fonts.googleapis.com/css2?family=Playfair+Display:wght@700&family=DM+Sans:wght@300;400;500&display=swap');
+
+  * { margin: 0; padding: 0; box-sizing: border-box; }
+
+  body {
+    font-family: 'DM Sans', sans-serif;
+    background: #0a0a0f;
+    color: #f0ede8;
+    min-height: 100vh;
+    overflow-x: hidden;
+  }
+
+  /* ===== LOGIN PAGE ===== */
+  #loginPage {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    min-height: 100vh;
+    background: radial-gradient(ellipse at 30% 50%, #1a0533 0%, #0a0a0f 60%);
+    position: relative;
+  }
+
+  #loginPage::before {
+    content: '';
+    position: absolute;
+    top: -200px; right: -200px;
+    width: 600px; height: 600px;
+    background: radial-gradient(circle, rgba(150,80,255,0.15) 0%, transparent 70%);
+    border-radius: 50%;
+    animation: pulse 4s ease-in-out infinite;
+  }
+
+  @keyframes pulse {
+    0%, 100% { transform: scale(1); opacity: 0.6; }
+    50% { transform: scale(1.1); opacity: 1; }
+  }
+
+  .login-card {
+    background: rgba(255,255,255,0.04);
+    border: 1px solid rgba(255,255,255,0.08);
+    border-radius: 24px;
+    padding: 50px 44px;
+    width: 420px;
+    max-width: 90vw;
+    backdrop-filter: blur(20px);
+    position: relative;
+    z-index: 1;
+    animation: slideUp 0.6s ease;
+  }
+
+  @keyframes slideUp {
+    from { opacity: 0; transform: translateY(30px); }
+    to { opacity: 1; transform: translateY(0); }
+  }
+
+  .login-badge {
+    width: 64px; height: 64px;
+    background: linear-gradient(135deg, #9650ff, #c084fc);
+    border-radius: 18px;
+    display: flex; align-items: center; justify-content: center;
+    font-size: 28px;
+    margin-bottom: 28px;
+    box-shadow: 0 8px 32px rgba(150,80,255,0.4);
+  }
+
+  .login-title {
+    font-family: 'Playfair Display', serif;
+    font-size: 28px;
+    margin-bottom: 6px;
+    background: linear-gradient(135deg, #fff 0%, #c084fc 100%);
+    -webkit-background-clip: text;
+    -webkit-text-fill-color: transparent;
+    background-clip: text;
+  }
+
+  .login-sub {
+    color: rgba(255,255,255,0.4);
+    font-size: 14px;
+    margin-bottom: 36px;
+  }
+
+  .input-group {
+    margin-bottom: 18px;
+  }
+
+  .input-group label {
+    display: block;
+    font-size: 12px;
+    font-weight: 500;
+    letter-spacing: 0.08em;
+    text-transform: uppercase;
+    color: rgba(255,255,255,0.5);
+    margin-bottom: 8px;
+  }
+
+  .input-group input {
+    width: 100%;
+    background: rgba(255,255,255,0.05);
+    border: 1px solid rgba(255,255,255,0.1);
+    border-radius: 12px;
+    padding: 14px 16px;
+    color: #fff;
+    font-family: 'DM Sans', sans-serif;
+    font-size: 15px;
+    outline: none;
+    transition: all 0.3s;
+  }
+
+  .input-group input:focus {
+    border-color: #9650ff;
+    background: rgba(150,80,255,0.08);
+    box-shadow: 0 0 0 3px rgba(150,80,255,0.15);
+  }
+
+  .error-msg {
+    color: #ff6b6b;
+    font-size: 13px;
+    margin-bottom: 16px;
+    display: none;
+    padding: 10px 14px;
+    background: rgba(255,107,107,0.1);
+    border-radius: 8px;
+    border: 1px solid rgba(255,107,107,0.2);
+  }
+
+  .login-btn {
+    width: 100%;
+    padding: 15px;
+    background: linear-gradient(135deg, #9650ff, #c084fc);
+    border: none;
+    border-radius: 12px;
+    color: white;
+    font-family: 'DM Sans', sans-serif;
+    font-size: 15px;
+    font-weight: 500;
+    cursor: pointer;
+    margin-top: 8px;
+    transition: all 0.3s;
+    box-shadow: 0 4px 20px rgba(150,80,255,0.4);
+  }
+
+  .login-btn:hover {
+    transform: translateY(-2px);
+    box-shadow: 0 8px 28px rgba(150,80,255,0.6);
+  }
+
+  .login-btn:active { transform: translateY(0); }
+
+  /* ===== RESUME PAGE ===== */
+  #resumePage {
+    display: none;
+    min-height: 100vh;
+    background: #f8f6f2;
+    color: #1a1a1a;
+    animation: fadeIn 0.5s ease;
+  }
+
+  @keyframes fadeIn {
+    from { opacity: 0; } to { opacity: 1; }
+  }
+
+  .resume-header {
+    background: linear-gradient(135deg, #1a0533 0%, #2d1060 100%);
+    color: white;
+    padding: 48px 60px 36px;
+    position: relative;
+    overflow: hidden;
+  }
+
+  .resume-header::after {
+    content: '';
+    position: absolute;
+    bottom: -1px; left: 0; right: 0;
+    height: 40px;
+    background: #f8f6f2;
+    clip-path: ellipse(55% 100% at 50% 100%);
+  }
+
+  .resume-header-inner {
+    max-width: 800px;
+    margin: 0 auto;
+    position: relative;
+    z-index: 1;
+  }
+
+  .resume-name {
+    font-family: 'Playfair Display', serif;
+    font-size: 38px;
+    letter-spacing: 0.04em;
+    margin-bottom: 10px;
+    background: linear-gradient(135deg, #fff, #c084fc);
+    -webkit-background-clip: text;
+    -webkit-text-fill-color: transparent;
+    background-clip: text;
+  }
+
+  .resume-contact {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 16px;
+    font-size: 13px;
+    color: rgba(255,255,255,0.65);
+    margin-top: 6px;
+  }
+
+  .resume-contact span {
+    display: flex;
+    align-items: center;
+    gap: 5px;
+  }
+
+  .resume-body {
+    max-width: 800px;
+    margin: 0 auto;
+    padding: 40px 60px 60px;
+  }
+
+  .section {
+    margin-bottom: 36px;
+    animation: slideUp 0.5s ease both;
+  }
+
+  .section:nth-child(1) { animation-delay: 0.1s; }
+  .section:nth-child(2) { animation-delay: 0.15s; }
+  .section:nth-child(3) { animation-delay: 0.2s; }
+  .section:nth-child(4) { animation-delay: 0.25s; }
+  .section:nth-child(5) { animation-delay: 0.3s; }
+  .section:nth-child(6) { animation-delay: 0.35s; }
+  .section:nth-child(7) { animation-delay: 0.4s; }
+  .section:nth-child(8) { animation-delay: 0.45s; }
+
+  .section-title {
+    font-family: 'Playfair Display', serif;
+    font-size: 17px;
+    color: #1a0533;
+    border-bottom: 2px solid #c084fc;
+    padding-bottom: 6px;
+    margin-bottom: 16px;
+    display: flex;
+    align-items: center;
+    gap: 8px;
+  }
+
+  .section-title .icon { font-size: 16px; }
+
+  .summary-text {
+    font-size: 14px;
+    line-height: 1.75;
+    color: #444;
+  }
+
+  .edu-item {
+    margin-bottom: 14px;
+  }
+
+  .edu-row {
+    display: flex;
+    justify-content: space-between;
+    align-items: baseline;
+    flex-wrap: wrap;
+    gap: 8px;
+  }
+
+  .edu-degree {
+    font-weight: 500;
+    font-size: 15px;
+    color: #1a0533;
+  }
+
+  .edu-year {
+    font-size: 13px;
+    color: #9650ff;
+    font-weight: 500;
+    background: rgba(150,80,255,0.08);
+    padding: 2px 10px;
+    border-radius: 20px;
+  }
+
+  .edu-school {
+    font-size: 13px;
+    color: #666;
+    margin-top: 2px;
+  }
+
+  .skills-grid {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 10px;
+  }
+
+  .skill-item {
+    background: white;
+    border: 1px solid #e8e4f0;
+    border-radius: 10px;
+    padding: 12px 14px;
+    font-size: 13px;
+  }
+
+  .skill-label {
+    font-weight: 600;
+    color: #9650ff;
+    font-size: 11px;
+    text-transform: uppercase;
+    letter-spacing: 0.06em;
+    margin-bottom: 4px;
+  }
+
+  .skill-val { color: #444; }
+
+  .exp-item {
+    background: white;
+    border: 1px solid #e8e4f0;
+    border-radius: 14px;
+    padding: 18px 20px;
+    margin-bottom: 14px;
+  }
+
+  .exp-title {
+    font-weight: 600;
+    font-size: 15px;
+    color: #1a0533;
+    margin-bottom: 8px;
+    display: flex;
+    align-items: center;
+    gap: 8px;
+  }
+
+  .exp-title .dot {
+    width: 8px; height: 8px;
+    background: #9650ff;
+    border-radius: 50%;
+    flex-shrink: 0;
+  }
+
+  .exp-bullets {
+    list-style: none;
+    padding: 0;
+  }
+
+  .exp-bullets li {
+    font-size: 13px;
+    color: #555;
+    line-height: 1.6;
+    padding-left: 14px;
+    position: relative;
+    margin-bottom: 4px;
+  }
+
+  .exp-bullets li::before {
+    content: '›';
+    position: absolute;
+    left: 0;
+    color: #9650ff;
+    font-weight: bold;
+  }
+
+  .tags-wrap {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 8px;
+  }
+
+  .tag {
+    background: white;
+    border: 1px solid #e8e4f0;
+    border-radius: 20px;
+    padding: 6px 14px;
+    font-size: 13px;
+    color: #444;
+  }
+
+  .cert-item {
+    display: flex;
+    align-items: center;
+    gap: 10px;
+    font-size: 14px;
+    color: #444;
+    margin-bottom: 8px;
+  }
+
+  .cert-item::before {
+    content: '🏅';
+    font-size: 16px;
+  }
+
+  .declaration {
+    background: linear-gradient(135deg, rgba(150,80,255,0.06), rgba(192,132,252,0.06));
+    border: 1px solid rgba(150,80,255,0.15);
+    border-radius: 12px;
+    padding: 16px 20px;
+    font-size: 13px;
+    color: #555;
+    font-style: italic;
+  }
+
+  .logout-btn {
+    position: fixed;
+    top: 20px; right: 24px;
+    background: rgba(150,80,255,0.15);
+    border: 1px solid rgba(150,80,255,0.3);
+    color: #9650ff;
+    padding: 8px 18px;
+    border-radius: 20px;
+    font-size: 13px;
+    font-family: 'DM Sans', sans-serif;
+    cursor: pointer;
+    transition: all 0.2s;
+    z-index: 100;
+  }
+
+  .logout-btn:hover {
+    background: rgba(150,80,255,0.25);
+  }
+
+  @media (max-width: 600px) {
+    .resume-header { padding: 36px 24px 30px; }
+    .resume-body { padding: 30px 24px 50px; }
+    .skills-grid { grid-template-columns: 1fr; }
+    .resume-name { font-size: 28px; }
+  }
+</style>
+</head>
+<body>
+
+<!-- LOGIN PAGE -->
+<div id="loginPage">
+  <div class="login-card">
+    <div class="login-badge">🔐</div>
+    <div class="login-title">Welcome Back</div>
+    <div class="login-sub">Sign in to view your resume</div>
+
+    <div class="input-group">
+      <label>Username</label>
+      <input type="text" id="usernameInput" placeholder="Enter username" autocomplete="off">
+    </div>
+
+    <div class="input-group">
+      <label>Password</label>
+      <input type="password" id="passwordInput" placeholder="Enter password">
+    </div>
+
+    <div class="error-msg" id="errorMsg">❌ Invalid username or password. Please try again.</div>
+
+    <button class="login-btn" onclick="doLogin()">Sign In →</button>
+  </div>
+</div>
+
+<!-- RESUME PAGE -->
+<div id="resumePage">
+  <button class="logout-btn" onclick="doLogout()">← Logout</button>
+
+  <div class="resume-header">
+    <div class="resume-header-inner">
+      <div class="resume-name">RUSHENDHAR KUMAR P</div>
+      <div class="resume-contact">
+        <span>📞 +91 9361011806</span>
+        <span>✉️ rushendharkumar07@gmail.com</span>
+        <span>📍 Chennai, India</span>
+        <span>🔗 linkedin.com/in/rushendhar-kumar-p</span>
+      </div>
+    </div>
+  </div>
+
+  <div class="resume-body">
+
+    <div class="section">
+      <div class="section-title"><span class="icon">👤</span> Professional Summary</div>
+      <p class="summary-text">
+        Computer Science Engineering student with hands-on exposure to software development, algorithms, and programming. Strong problem-solving skills with experience working on technical projects and internships. Certified in relevant technologies and motivated to build efficient and scalable software solutions.
+      </p>
+    </div>
+
+    <div class="section">
+      <div class="section-title"><span class="icon">🎓</span> Education</div>
+      <div class="edu-item">
+        <div class="edu-row">
+          <div class="edu-degree">Bachelor of Engineering – Computer Science</div>
+          <div class="edu-year">2022 – 2026</div>
+        </div>
+        <div class="edu-school">TJS Engineering College, Anna University</div>
+      </div>
+      <div class="edu-item">
+        <div class="edu-row">
+          <div class="edu-degree">Diploma – Computer Science Engineering</div>
+          <div class="edu-year">2021 – 2023</div>
+        </div>
+        <div class="edu-school">T.J.S Polytechnic College</div>
+      </div>
+      <div class="edu-item">
+        <div class="edu-row">
+          <div class="edu-degree">10th Standard</div>
+          <div class="edu-year">2019 – 2020</div>
+        </div>
+        <div class="edu-school">Government Higher Secondary School</div>
+      </div>
+    </div>
+
+    <div class="section">
+      <div class="section-title"><span class="icon">⚙️</span> Technical Skills</div>
+      <div class="skills-grid">
+        <div class="skill-item">
+          <div class="skill-label">Programming</div>
+          <div class="skill-val">Python (Basics), JavaScript, React (Basics)</div>
+        </div>
+        <div class="skill-item">
+          <div class="skill-label">Web Technologies</div>
+          <div class="skill-val">HTML, CSS</div>
+        </div>
+        <div class="skill-item">
+          <div class="skill-label">Tools</div>
+          <div class="skill-val">MS Word, MS Excel</div>
+        </div>
+        <div class="skill-item">
+          <div class="skill-label">Design</div>
+          <div class="skill-val">UI/UX Design, Video Editing</div>
+        </div>
+      </div>
+    </div>
+
+    <div class="section">
+      <div class="section-title"><span class="icon">💼</span> Experience</div>
+      <div class="exp-item">
+        <div class="exp-title"><span class="dot"></span>Intern – Retech Lasers Private Limited</div>
+        <ul class="exp-bullets">
+          <li>Assisted in development and testing of laser-based systems and automation tools.</li>
+          <li>Gained practical experience in embedded systems, hardware testing, and technical documentation.</li>
+        </ul>
+      </div>
+      <div class="exp-item">
+        <div class="exp-title"><span class="dot"></span>Intern – Bharat Sanchar Nigam Limited (BSNL)</div>
+        <ul class="exp-bullets">
+          <li>Learned telecom network operations including fiber optics and switching systems.</li>
+          <li>Observed real-time broadband and communication infrastructure operations.</li>
+        </ul>
+      </div>
+    </div>
+
+    <div class="section">
+      <div class="section-title"><span class="icon">🏅</span> Certifications</div>
+      <div class="cert-item">Microsoft Office Certification – Naan Mudhalvan Program</div>
+      <div class="cert-item">Industrial Visit Certification – BSNL</div>
+    </div>
+
+    <div class="section">
+      <div class="section-title"><span class="icon">🌟</span> Soft Skills</div>
+      <div class="tags-wrap">
+        <span class="tag">Time Management</span>
+        <span class="tag">Effective Communication</span>
+        <span class="tag">Teamwork</span>
+        <span class="tag">Critical Thinking</span>
+        <span class="tag">Adaptability</span>
+      </div>
+    </div>
+
+    <div class="section">
+      <div class="section-title"><span class="icon">🗣️</span> Languages</div>
+      <div class="tags-wrap">
+        <span class="tag">Tamil</span>
+        <span class="tag">English</span>
+        <span class="tag">Telugu</span>
+      </div>
+    </div>
+
+    <div class="section">
+      <div class="section-title"><span class="icon">🎮</span> Hobbies</div>
+      <div class="tags-wrap">
+        <span class="tag">Drawing</span>
+        <span class="tag">Traveling</span>
+        <span class="tag">Video Games</span>
+        <span class="tag">Bike Riding</span>
+      </div>
+    </div>
+
+    <div class="section">
+      <div class="section-title"><span class="icon">📝</span> Declaration</div>
+      <div class="declaration">
+        I hereby declare that the information provided above is true to the best of my knowledge.
+      </div>
+    </div>
+
+  </div>
+</div>
+
+<script>
+  function doLogin() {
+    const username = document.getElementById('usernameInput').value.trim();
+    const password = document.getElementById('passwordInput').value.trim();
+    const errorMsg = document.getElementById('errorMsg');
+
+    if (username === 'rushendhar' && password === '2005') {
+      errorMsg.style.display = 'none';
+      document.getElementById('loginPage').style.display = 'none';
+      document.getElementById('resumePage').style.display = 'block';
+      window.scrollTo(0, 0);
+    } else {
+      errorMsg.style.display = 'block';
+      document.getElementById('passwordInput').value = '';
+    }
+  }
+
+  function doLogout() {
+    document.getElementById('resumePage').style.display = 'none';
+    document.getElementById('loginPage').style.display = 'flex';
+    document.getElementById('usernameInput').value = '';
+    document.getElementById('passwordInput').value = '';
+  }
+
+  // Enter key support
+  document.addEventListener('keydown', function(e) {
+    if (e.key === 'Enter') doLogin();
+  });
+</script>
+</body>
+</html>
